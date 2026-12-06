@@ -42,6 +42,7 @@ widget "black mage" {
       doingMeditate: "meditating"
       doingBrew: "brewing a potion"
       doingCoffee: "sipping his morning coffee"
+      doingWarm: "warming his hands by the fire"
       doingStretch: "stretching"
       doingTea: "having tea with a friend"
       doingRead: "reading at his desk"
@@ -1553,10 +1554,11 @@ widget "black mage" {
   // a pool in the south-west corner, where he fishes
   // In the lair it's a stone fountain pool in the middle of the south side,
   // by the shrine; he fishes from its east rim.
-  let pondR = roomy ? 17 * mpx : 9 * mpx
-  // the pond is the lair's centerpiece, in the middle of the floor
-  let pondX = roomy ? fx + (altarX - fx) * 0.57 : fx + 6 + pondR
-  let pondY = roomy ? topW + floorH * 0.56 : sceneH - wall - 5 * mpx
+  let pondR = roomy ? min(17 * mpx, floorH * 0.19) : 9 * mpx
+  // the pond is the lair's centerpiece, in the middle of the floor: halfway
+  // down from the study's rug to the bed's, and clear of the crystal
+  let pondX = roomy ? min(fx + (altarX - fx) * 0.57, altarX - pondR - 4 * mpx) : fx + 6 + pondR
+  let pondY = roomy ? (y0 + 42 * mpx + sceneH - wall - sprW * 0.72 - 6 - 3 * mpx) / 2 : sceneH - wall - 5 * mpx
   let fishX = clamp(roomy ? pondX + pondR * 0.55 : pondX + pondR - 5 * mpx, x0, x1)
   let fishY = clamp(pondY + 3 * mpx - sprH, y0, y1)
   let vigilX = x1
@@ -1624,8 +1626,10 @@ widget "black mage" {
   let potX = hX + hW / 2
   let potY = topW + 0.5 * mpx - potR * 0.8
   // the trophy cabinet against the back wall, past the door
-  let tcX0 = doorX + doorW + 3 * mpx
-  let tcX1 = W - wall - 4
+  // sized to its trophies, five a shelf, and centered between the door and the east wall
+  let tcW = min(W - wall - 4 - (doorX + doorW + 3 * mpx), 46 * mpx)
+  let tcX0 = (doorX + doorW + 3 * mpx + W - wall - 4) / 2 - tcW / 2
+  let tcX1 = tcX0 + tcW
   // he warms himself in front of the fireplace (and has his morning coffee there)
   let warmX = clamp(potX - sprW / 2, x0, x1)
   let warmY = y0
@@ -1633,7 +1637,8 @@ widget "black mage" {
   // the trapdoor in the front of the floor, east of the pond's line, clear of the crystal
   let trapW = 18 * mpx
   let trapH = 12 * mpx
-  let trapX = floor(min(fx + (altarX - fx) * 0.7, altarX - trapW - 6 * mpx))
+  // never on the bed's rug, which reaches past the foot of the bed
+  let trapX = floor(max(bedCX + sprH / 2 + 6 + 11 * mpx, min(fx + (altarX - fx) * 0.7, altarX - trapW - 6 * mpx)))
   let trapY = floor(sceneH - wall - trapH - 4 * mpx)
   let trapSX = clamp(trapX + trapW / 2 - sprW / 2, x0, x1)
   let trapSY = clamp(trapY + trapH - sprH, y0, y1)
@@ -1905,7 +1910,7 @@ widget "black mage" {
   let roomPY = D.room != null ? y0 + spanY * 0.5 : lerp(rw.fy, rw.ty, rwK)
   let mode = D.mode ?? (advPhase != "" ? advPhase : inRoom ? "room" : inGo ? "go" : firstMin ? "fire" : live ? "live" : soon ? "vigil" : victory ? "victory" : music || bardHere ? "dance" : night ? "sleep" : charging ? "meditate" : "free")
   // a tap on the pool sends him fishing: a walk there, then the rod
-  let doing = mode == "go" && go.fish == true && gPhase == 1 ? "fish" : mode == "go" && go.brew == true && gPhase == 1 ? "brew" : mode == "go" && go.study == true && gPhase == 1 ? "read" : mode == "free" && at >= 0 ? act : ""
+  let doing = mode == "go" && go.fish == true && gPhase == 1 ? "fish" : mode == "go" && go.brew == true && gPhase == 1 ? "brew" : mode == "go" && go.study == true && gPhase == 1 ? "read" : mode == "go" && go.warm == true && gPhase == 1 ? "warm" : mode == "free" && at >= 0 ? act : ""
   let atD = mode == "go" && (go.fish == true || go.brew == true || go.study == true) ? T - go.at - gDur : at
   // a tap on his bed sends him for a nap: a walk there, then under the blanket
   let napping = D.nap == true || mode == "go" && go.nap == true && gPhase == 1
@@ -2192,7 +2197,7 @@ widget "black mage" {
   let jobs = [{id: "black", name: str.blackMage}, {id: "white", name: str.whiteMage}, {id: "red", name: str.redMage}, {id: "sage", name: str.sageMage}].filter(j => indexOf(owned, j.id) >= 0 && !isArcher) + [{id: "archer", name: str.archerJob}, {id: "ranger", name: str.rangerJob}, {id: "scout", name: str.scoutJob}, {id: "warden", name: str.wardenJob}].filter(j => indexOf(owned, j.id) >= 0 && isArcher)
   let robes = [{id: "default", name: str.robeOwn}, {id: "crimson", name: str.robeCrimson}, {id: "forest", name: str.robeForest}, {id: "violet", name: str.robeViolet}, {id: "night", name: str.robeNight}].filter(r => indexOf(owned, r.id) >= 0 && !isArcher) + [{id: "default", name: str.cloakOwn}, {id: "autumn", name: str.cloakAutumn}, {id: "snow", name: str.cloakSnow}, {id: "shadow", name: str.cloakShadow}].filter(r => isArcher && (r.id == "default" || indexOf(owned, r.id) >= 0))
   let inCellar = mode == "room" && roomId == "cellar"
-  let doingText = mode == "room" ? (roomId == "cellar" ? str.doingCellar : str.doingRoof) : mode == "leave" ? str.doingLeave : mode == "adventure" ? (av.fainted ? str.doingFainted : str.doingAdventure) : mode == "return" ? str.doingHome : mode == "go" ? (napping ? str.doingNap : go.fish == true ? str.doingFish : go.nap == true ? str.doingOffNap : str.doingStroll) : mode == "fire" ? str.doingFire : mode == "live" ? str.doingChannel : mode == "vigil" ? str.doingVigil : mode == "victory" ? str.doingVictory : mode == "dance" ? str.doingDance : mode == "sleep" ? str.doingSleep : mode == "meditate" ? str.doingMeditate : doing == "brew" ? str.doingBrew : doing == "coffee" ? str.doingCoffee : doing == "stretch" ? str.doingStretch : visShown && visitor.kind == "friend" ? str.doingTea : doing == "read" ? str.doingRead : busy ? str.doingBusy : lazy ? str.doingLazy : str.doingPotter
+  let doingText = mode == "room" ? (roomId == "cellar" ? str.doingCellar : str.doingRoof) : mode == "leave" ? str.doingLeave : mode == "adventure" ? (av.fainted ? str.doingFainted : str.doingAdventure) : mode == "return" ? str.doingHome : mode == "go" ? (napping ? str.doingNap : go.fish == true ? str.doingFish : go.nap == true ? str.doingOffNap : str.doingStroll) : mode == "fire" ? str.doingFire : mode == "live" ? str.doingChannel : mode == "vigil" ? str.doingVigil : mode == "victory" ? str.doingVictory : mode == "dance" ? str.doingDance : mode == "sleep" ? str.doingSleep : mode == "meditate" ? str.doingMeditate : doing == "brew" ? str.doingBrew : doing == "warm" ? str.doingWarm : doing == "coffee" ? str.doingCoffee : doing == "stretch" ? str.doingStretch : visShown && visitor.kind == "friend" ? str.doingTea : doing == "read" ? str.doingRead : busy ? str.doingBusy : lazy ? str.doingLazy : str.doingPotter
 
   // ---- the game's bookkeeping ---------------------------------------------------
   // the adventure's bookkeeping
@@ -2971,10 +2976,6 @@ widget "black mage" {
         rect(doorX - 2 * mpx, topW + 2.5 * mpx, doorW + 4 * mpx, 2.5 * mpx, radius: 1, fill: #8a5a3a)
         rect(doorX - mpx, topW + 3.4 * mpx, doorW + 2 * mpx, 0.7 * mpx, fill: #c88a5a)
 
-        // a stack of books at the shelf's foot
-        for k in range(3) {
-          rect(shelfX + mpx + (k % 2) * mpx, topW + 7 * mpx - (k + 1) * 1.8 * mpx, 7 * mpx, 1.6 * mpx, radius: 1, fill: [#a83030, #3050a0, #c8a040][k])
-        }
 
         // two rugs: one over the study's floor, one under the bed
         if !isArcher {
@@ -3006,6 +3007,11 @@ widget "black mage" {
           }
         }
 
+
+        // a stack of books at the shelf's foot, on the rug
+        for k in range(3) {
+          rect(shelfX + mpx + (k % 2) * mpx, topW + 7 * mpx - (k + 1) * 1.8 * mpx, 7 * mpx, 1.6 * mpx, radius: 1, fill: [#a83030, #3050a0, #c8a040][k])
+        }
 
         // his bed, made while he's up, and the nightstand by its head
         let bdx = bedCX - sprH / 2 - 6
@@ -3589,7 +3595,7 @@ widget "black mage" {
         haptic()
       } else if roomy && (mode == "free" || mode == "go") && x >= hX && x <= hX + hW && y >= potY - potR - 8 && y <= topW + 6 * mpx {
         // the fireplace: he warms himself a while
-        go = {at: T, fx: mageX, fy: mageY, tx: warmX, ty: warmY, hold: 5}
+        go = {at: T, fx: mageX, fy: mageY, tx: warmX, ty: warmY, hold: 5, warm: true}
       } else if roomy && (mode == "free" || mode == "go") && x >= shelfX && x <= shelfX + shelfW && y >= shelfY && y <= shelfY + shelfH {
         // the bookshelf: he takes a book to his desk and studies
         go = {at: T, fx: mageX, fy: mageY, tx: readX, ty: readY, hold: 6, study: true}
@@ -3674,7 +3680,7 @@ widget "black mage" {
     let dstep = floor(T * 2.4) % 2
     let backfire = hash(slot, 14) < 0.45
     let sitting = !casting && !walking && (mode == "meditate" || (mode == "sleep" && !lying) || doing == "read" || doing == "fish" || doing == "nap" || doing == "coffee")
-    let poseKey = casting ? "cast" : walking ? (abs(walkDX) >= abs(walkDY) ? (step == 0 ? "sideA" : "sideB") : "front") : mode == "room" && rAct.k == "craft" && T >= rAct.at && T - rAct.at < 3 ? (floor(T * 3) % 2 == 0 ? "sideB" : "sideA") : mode == "room" && rAct.k == "look" && T >= rAct.at && T - rAct.at < 4 ? "sideA" : sitting ? "sit" : mode == "fire" ? (fc < 1.2 ? "cast" : "front") : mode == "live" || mode == "victory" ? "cast" : mode == "dance" ? (dstep == 0 ? "front" : "waveB") : doing == "battle" ? (at > 0.6 && at < 1.8 ? "cast" : "front") : doing == "spell" ? (at > 0.4 && at < 2.0 ? "cast" : "front") : doing == "stretch" ? (at > 0.3 && at < 4.5 && floor(at * 1.2) % 2 == 0 ? "cast" : "front") : doing == "wave" ? (at > 0.4 && at < 3.2 ? (floor(T * 4) % 2 == 0 ? "waveA" : "waveB") : "front") : doing == "look" || doing == "brew" ? (doing == "brew" && floor(T * 3) % 2 == 0 ? "sideB" : "sideA") : "front"
+    let poseKey = casting || doing == "warm" ? "cast" : walking ? (abs(walkDX) >= abs(walkDY) ? (step == 0 ? "sideA" : "sideB") : "front") : mode == "room" && rAct.k == "craft" && T >= rAct.at && T - rAct.at < 3 ? (floor(T * 3) % 2 == 0 ? "sideB" : "sideA") : mode == "room" && rAct.k == "look" && T >= rAct.at && T - rAct.at < 4 ? "sideA" : sitting ? "sit" : mode == "fire" ? (fc < 1.2 ? "cast" : "front") : mode == "live" || mode == "victory" ? "cast" : mode == "dance" ? (dstep == 0 ? "front" : "waveB") : doing == "battle" ? (at > 0.6 && at < 1.8 ? "cast" : "front") : doing == "spell" ? (at > 0.4 && at < 2.0 ? "cast" : "front") : doing == "stretch" ? (at > 0.3 && at < 4.5 && floor(at * 1.2) % 2 == 0 ? "cast" : "front") : doing == "wave" ? (at > 0.4 && at < 3.2 ? (floor(T * 4) % 2 == 0 ? "waveA" : "waveB") : "front") : doing == "look" || doing == "brew" ? (doing == "brew" && floor(T * 3) % 2 == 0 ? "sideB" : "sideA") : "front"
     let body = poseKey == "cast" ? bodyCast : poseKey == "sideA" ? bodySideA : poseKey == "sideB" ? bodySideB : poseKey == "sit" ? bodySit : poseKey == "waveA" ? bodyWaveA : poseKey == "waveB" ? bodyWaveB : bodyFront
     let flip = walking ? walkDX < 0 : mode == "room" ? T - sv.at < 2 && sv.at <= T && sv.tx < mageX + sprW / 2 : mode == "adventure" ? T - sv.at < 2 && sv.at <= T && sv.tx < mageX + sprW / 2 : doing == "look" ? floor(at / 1.8) % 2 == 1 : doing == "brew" ? false : mode == "dance" ? dstep == 1 : false
     let shut = blink || petting || sitting && (mode == "meditate" || mode == "sleep" || doing == "nap") || lying
