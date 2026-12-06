@@ -1650,22 +1650,22 @@ widget "black mage" {
   let tblH = 12 * mpx
   let tblSX = clamp(tblX + tblW / 2 - sprW / 2, x0, rx1)
   let tblSY = clamp(tblY + tblH + 4 * mpx - sprH, y0, y1)
-  // The potions corner, around the alchemy table: the herb bed on the floor
-  // between the stairs and the table, the Ethers on a shelf past the lamp,
-  // and the Phoenix Down's vase on a little shelf above them.
-  let plX = floor(fx + stW + 3 * mpx)
+  // The potions corner, one stretch of the back wall around the alchemy
+  // table: the herb bed at its west end in the light from the stairs, one
+  // shelf above its east half (the Ethers, then the Phoenix Down's vase),
+  // the lamp hanging over its west end, and the cauldron at its east end.
+  let plX = floor(tblX - plW - 2 * mpx)
   let plY = floor(topW + 4 * mpx)
-  // east of the lamp that hangs over the cellar, before the barrels
-  let ethX0 = floor(fx + floorW * 0.58 + 6 * mpx)
-  let ethX1 = ethX0 + mpx + 3.6 * mpx * 3
-  let ethY = topW * 0.55
   let pdW = 7 * mpx
-  let pdX = (ethX0 + ethX1) / 2 - pdW / 2
-  let pdY = ethY - 8 * mpx
-  // the cauldron on its own fire, under the lamp, in front of the table
+  let ethX0 = floor(tblX + tblW * 0.62 - (mpx + 3.6 * mpx * 3 + pdW) / 2)
+  let ethX1 = ethX0 + mpx + 3.6 * mpx * 3
+  let ethY = topW * 0.42
+  let pdX = ethX1
+  let pdY = ethY + 1.6 * mpx
+  // the cauldron on its own fire, at the table's east end
   let cauR = 7 * mpx
-  let cauX = floor(fx + floorW * 0.58)
-  let cauY = floor(topW + 22 * mpx)
+  let cauX = floor(tblX + tblW + 3 * mpx + cauR)
+  let cauY = floor(topW + 12 * mpx)
   let cauSX = clamp(cauX - cauR - sprW + 2 * mpx, x0, rx1)
   let cauSY = clamp(cauY + cauR - sprH, y0, y1)
   let dumX = floor(fx + floorW * 0.8)
@@ -2573,20 +2573,18 @@ widget "black mage" {
         rect(plX, plY, plW, plH, radius: 2, fill: #6a4226)
         rect(plX, plY, plW, 1.5 * mpx, fill: #8a5a32)
         rect(plX + mpx, plY + mpx, plW - 2 * mpx, 3 * mpx, fill: gardenWet ? #2a1a10 : #4a3020)
-        // the Phoenix Down's shelf above the Ethers: a vase, with the feather when he has one
-        rect(pdX + 2, pdY + 2, pdW, mpx, fill: alpha(#000000, 0.4))
-        rect(pdX, pdY, pdW, mpx, fill: #7a5030)
+        // the Phoenix Down's vase at the shelf's east end, with the feather when he has one
         rect(pdX + 2.2 * mpx, pdY - 3 * mpx, 2.6 * mpx, 3 * mpx, radius: mpx, fill: #4a6a8a)
         rect(pdX + 2.7 * mpx, pdY - 3.6 * mpx, 1.6 * mpx, mpx, fill: #3a5470)
         if phoenix > 0 {
           path([[pdX + 3.2 * mpx, pdY - 3.4 * mpx], [pdX + 4.4 * mpx, pdY - 9.5 * mpx], [pdX + 5.6 * mpx, pdY - 7 * mpx]], closed: true, fill: #ff8a3a)
           path([[pdX + 3.6 * mpx, pdY - 3.6 * mpx], [pdX + 5.2 * mpx, pdY - 8.6 * mpx], [pdX + 6 * mpx, pdY - 5.6 * mpx]], closed: true, fill: #ffd060)
         }
-        // his Ethers, on their shelf past the lamp
-        rect(ethX0 + 2, ethY + 2.4 * mpx, ethX1 - ethX0, mpx, fill: alpha(#000000, 0.4))
-        rect(ethX0, ethY + 1.6 * mpx, ethX1 - ethX0, mpx, fill: #7a5030)
+        // his Ethers, on the shelf above the table
+        rect(ethX0 + 2, ethY + 2.4 * mpx, pdX + pdW - ethX0, mpx, fill: alpha(#000000, 0.4))
+        rect(ethX0, ethY + 1.6 * mpx, pdX + pdW - ethX0, mpx, fill: #7a5030)
         rect(ethX0 + mpx, ethY + 2.6 * mpx, mpx * 0.7, 1.5 * mpx, fill: #5a3820)
-        rect(ethX1 - 1.7 * mpx, ethY + 2.6 * mpx, mpx * 0.7, 1.5 * mpx, fill: #5a3820)
+        rect(pdX + pdW - 1.7 * mpx, ethY + 2.6 * mpx, mpx * 0.7, 1.5 * mpx, fill: #5a3820)
         for k in range(ethers) {
           let pbx = ethX1 - 2.3 * mpx - k * 3.6 * mpx
           let pby = ethY
@@ -3764,7 +3762,7 @@ widget "black mage" {
         }
           // the lamp swaying on its chain, and its light
           let lsw = sin(Tq * 1.2) * 3 * mpx
-          let lx0 = fx + floorW * 0.58
+          let lx0 = tblX + tblW * 0.2
           let lx = lx0 + lsw
           let ly = topW * 0.55
           line(lx0, 0, lx, ly - 3 * mpx, stroke: #4a4450, width: 1)
