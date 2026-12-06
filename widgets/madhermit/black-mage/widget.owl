@@ -54,6 +54,8 @@ widget "black mage" {
       phoenixMade: "a Phoenix Down!"
       phoenixHave: "one's enough to carry"
       needHerbs: "it takes 4 herbs"
+      phoenixKept: "a Phoenix Down, kept for the next trip"
+      phoenixRecipe: "4 herbs make one, at the cellar table"
       trainXp: "+1 XP"
       trainDone: "good practice!"
       cellarHerbs: "+2 herbs"
@@ -427,6 +429,7 @@ widget "black mage" {
       n71b: "He comes in at the door, rings his bell and calls out a new letter's title, then pins it on the notice board in the study and goes. The board holds up to three letters. Tap one, him or his shout to open the newest."
       n71d: "A credits page in this book, after what's new. The credits also roll when a final boss falls: the Eclipse or the Hollow King."
       n71e: "The study has a notice board between the bookshelf and the window: the crier's letters on one side, today's quests as notes on the other, gold when one is ready to claim. Tap the notes for the Quest tab."
+      n71f: "A potions corner by the hearth: the herb bed on the floor in front of it, the Ethers on their shelf beside it, and a vase above them that holds his Phoenix Down when he has one."
       n71c: "Tapping the wind crystal works while a shard passes behind it, and a fainted hero can't reach the side chest."
       aLetter: "a letter"
       n55: "All-day events float around the wind crystal as little shards: tap one and he says the title."
@@ -501,7 +504,7 @@ widget "black mage" {
   // is read. Keep news[0].v the same as meta's version.
   state seenNews = "" persist
   let news = [
-    {v: "7.1", date: str.d7dec, items: [str.n71a, str.n71b, str.n71e, str.n71d, str.n71c]},
+    {v: "7.1", date: str.d7dec, items: [str.n71a, str.n71b, str.n71e, str.n71f, str.n71d, str.n71c]},
     {v: "7.0", date: str.d6dec, items: [str.n70a, str.n70b, str.n70c, str.n70d, str.n70e, str.n70f, str.n70g]},
     {v: "6.0", date: str.d5dec, items: [
       str.n60a,
@@ -1564,10 +1567,8 @@ widget "black mage" {
   // desk under the window, a cauldron by the south wall, a rug in the middle
   let lairW = altarX - fx
   // the herb bed along the west wall, between the study and the bed
-  let plW = 22 * mpx
+  let plW = 16 * mpx
   let plH = 8 * mpx
-  let plX = fx + 3 * mpx
-  let plY = topW + floorH * 0.4
   let gardenWet = rainy || (now ?? 0) - garden.wetAt < 43200
   let grown = D.grown ?? garden.grown
   let ripe = grown >= 1
@@ -1618,6 +1619,11 @@ widget "black mage" {
   // he stirs it from in front of the hearth, facing it
   let brewX = clamp(hX - sprW * 0.6, x0, x1)
   let brewY = y0
+  // The potions corner around the hearth: the herb bed on the floor in front
+  // of it, right of where he stirs; the Ethers on their shelf beside it, and
+  // the Phoenix Down's vase on a little shelf above them.
+  let plX = roomy ? floor(hX + hW - plW) : fx + 3 * mpx
+  let plY = roomy ? floor(topW + 11 * mpx) : topW + floorH * 0.4
   // ---- the other rooms: a cellar under a trapdoor, the roof up past the window
   // the trapdoor in the lair's floor, east of the rug
   let trapW = 18 * mpx
@@ -1977,6 +1983,9 @@ widget "black mage" {
   let ethX1 = hX - 3
   let ethX0 = ethX1 - mpx - 3.6 * mpx * 3
   let ethY = topW * 0.55
+  let pdW = 7 * mpx
+  let pdX = (ethX0 + ethX1) / 2 - pdW / 2
+  let pdY = ethY - 8 * mpx
   // Pom (the falcon for the Archer): the companion from the shop, at his side
   let petX = mageX - 13 * mpx + sin(T * 1.3) * 4
   let petY = mageY + 2 * mpx - 6 - abs(sin(T * 3)) * 4
@@ -2983,6 +2992,15 @@ widget "black mage" {
         rect(trapX, trapY, trapW, mpx * 0.8, fill: #6a4a30)
         circle(trapX + trapW * 0.78, trapY + trapH / 2, 1.6 * mpx, stroke: #c8a060, width: 1.2)
 
+        // the Phoenix Down's shelf above the Ethers: a vase, with the feather when he has one
+        rect(pdX + 2, pdY + 2, pdW, mpx, fill: alpha(#000000, 0.4))
+        rect(pdX, pdY, pdW, mpx, fill: #7a5030)
+        rect(pdX + 2.2 * mpx, pdY - 3 * mpx, 2.6 * mpx, 3 * mpx, radius: mpx, fill: #4a6a8a)
+        rect(pdX + 2.7 * mpx, pdY - 3.6 * mpx, 1.6 * mpx, mpx, fill: #3a5470)
+        if phoenix > 0 {
+          path([[pdX + 3.2 * mpx, pdY - 3.4 * mpx], [pdX + 4.4 * mpx, pdY - 9.5 * mpx], [pdX + 5.6 * mpx, pdY - 7 * mpx]], closed: true, fill: #ff8a3a)
+          path([[pdX + 3.6 * mpx, pdY - 3.6 * mpx], [pdX + 5.2 * mpx, pdY - 8.6 * mpx], [pdX + 6 * mpx, pdY - 5.6 * mpx]], closed: true, fill: #ffd060)
+        }
         // his Ethers, on their rack beside the hearth
         rect(ethX0 + 2, ethY + 2.4 * mpx, ethX1 - ethX0, mpx, fill: alpha(#000000, 0.4))
         rect(ethX0, ethY + 1.6 * mpx, ethX1 - ethX0, mpx, fill: #7a5030)
@@ -3507,7 +3525,10 @@ widget "black mage" {
         // the round window: out and up to the roof
         go = {at: T, fx: mageX, fy: mageY, tx: readX, ty: readY, hold: 0.6, enter: "roof"}
         haptic()
-      } else if roomy && (mode == "free" || mode == "go") && x >= potX - potR - 4 && x <= potX + potR + 4 && y >= potY - potR - 8 && y <= potY + potR + 6 {
+      } else if roomy && x >= pdX - 4 && x <= pdX + pdW + 4 && y >= pdY - 7 * mpx && y <= pdY + 2 * mpx {
+        // the Phoenix Down's vase
+        say = {at: T, text: phoenix > 0 ? str.phoenixKept : str.phoenixRecipe, color: phoenix > 0 ? #ffb060 : #c4ccf4}
+      } else if roomy && (mode == "free" || mode == "go") && x >= potX - potR - 4 && x <= potX + potR + 4 && y >= potY - potR - 8 && y <= potY + potR + 6 && !(x >= plX - 4 && x <= plX + plW + 4 && y >= plY - 6 * mpx) {
         // the cauldron: he brews an Ether now, if there's an herb and room
         if ethers >= 3 {
           say = {at: T, text: str.rackFull, color: #c4ccf4}
