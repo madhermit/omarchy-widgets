@@ -429,7 +429,7 @@ widget "black mage" {
       n71b: "He comes in at the door, rings his bell and calls out a new letter's title, then pins it on the notice board in the study and goes. The board holds up to three letters. Tap one, him or his shout to open the newest."
       n71d: "A credits page in this book, after what's new. The credits also roll when a final boss falls: the Eclipse or the Hollow King."
       n71e: "The study has a notice board between the bookshelf and the window: the crier's letters on one side, today's quests as notes on the other, gold when one is ready to claim. Tap the notes for the Quest tab."
-      n71f: "A potions corner in the cellar, around the alchemy table: the herb bed, the Ethers on their shelf, and a vase above them that holds his Phoenix Down when he has one. The study's rug covers its whole floor, and the bed has a rug of its own."
+      n71f: "A potions corner in the cellar, around the alchemy table: the herb bed, the Ethers on their shelf, and a vase above them that holds his Phoenix Down when he has one. The lair is laid out anew: the study to the west, the hearth in the middle of the back wall with the door beside it, open floor in the middle for dancing, and the trapdoor tucked in the front corner. The study's rug covers its whole floor, and the bed has a rug of its own."
       n71c: "Tapping the wind crystal works while a shard passes behind it, and a fainted hero can't reach the side chest."
       aLetter: "a letter"
       n55: "All-day events float around the wind crystal as little shards: tap one and he says the title."
@@ -1552,13 +1552,14 @@ widget "black mage" {
   // In the lair it's a stone fountain pool in the middle of the south side,
   // by the shrine; he fishes from its east rim.
   let pondR = roomy ? 17 * mpx : 9 * mpx
-  let pondX = roomy ? fx + (altarX - fx) * 0.62 : fx + 6 + pondR
+  let pondX = roomy ? fx + (altarX - fx) * 0.55 : fx + 6 + pondR
   let pondY = roomy ? sceneH - wall - pondR * 0.45 - 5 * mpx : sceneH - wall - 5 * mpx
   let fishX = clamp(roomy ? pondX + pondR * 0.55 : pondX + pondR - 5 * mpx, x0, x1)
   let fishY = clamp(pondY + 3 * mpx - sprH, y0, y1)
   let vigilX = x1
   let vigilY = clamp(altarY + altarH - sprH, y0, y1)
-  let midX = roomy ? fx + (altarX - fx) * 0.42 - sprW / 2 : x0 + spanX * 0.45
+  // the open middle of the floor, between the study and the crystal: where he dances and meditates
+  let midX = roomy ? fx + (altarX - fx) * 0.6 - sprW / 2 : x0 + spanX * 0.45
   let midY = roomy ? topW + floorH * 0.52 - sprH + 2 * mpx : y0 + spanY * 0.55
   // his bed: the south-west corner in the lair, away from the fire
   let bedCX = fx + 14 + sprH / 2
@@ -1574,8 +1575,9 @@ widget "black mage" {
   let ripe = grown >= 1
   let hW = 26 * mpx
   // The back wall, west to east: the study (bookshelf, notice board, window,
-  // desk), the door, a rack of Ethers, the hearth with the cauldron in it.
-  let hX = floor(fx + lairW * 0.75)
+  // desk), the hearth with the cauldron in the middle, the door, and the
+  // trophy cabinet behind the crystal.
+  let hX = floor(fx + lairW * 0.445)
   let shelfW = 14 * mpx
   let shelfX = floor(fx + lairW * 0.02)
   let shelfY = 5
@@ -1591,9 +1593,9 @@ widget "black mage" {
   let boardY = floor(topW * 0.22)
   let winX = floor(max(fx + lairW * 0.32, boardX + boardW + 3.5 * mpx + winR))
   let winY = topW * 0.46
-  // the door out, in the middle of the back wall
+  // the door out, east of the hearth
   let doorW = 15 * mpx
-  let doorX = floor(fx + lairW * 0.46)
+  let doorX = floor(hX + hW + 7.5 * mpx)
   let doorTop = 6
   let doorSX = doorX + doorW / 2 - sprW / 2
   let doorSY = y0
@@ -1613,18 +1615,18 @@ widget "black mage" {
   // the cauldron sits in the hearth, over the fire
   let potX = hX + hW / 2
   let potY = topW + 0.5 * mpx - potR * 0.8
-  // the trophy cabinet against the back wall, past the hearth
-  let tcX0 = hX + hW + 3 * mpx
+  // the trophy cabinet against the back wall, past the door
+  let tcX0 = doorX + doorW + 3 * mpx
   let tcX1 = W - wall - 4
   // he stirs it from in front of the hearth, facing it
-  let brewX = clamp(hX - sprW * 0.6, x0, x1)
+  let brewX = clamp(potX - sprW / 2, x0, x1)
   let brewY = y0
   // ---- the other rooms: a cellar under a trapdoor, the roof up past the window
-  // the trapdoor in the lair's floor, east of the rug
+  // the trapdoor in the lair's front corner, between the pond and the crystal
   let trapW = 18 * mpx
   let trapH = 12 * mpx
-  let trapX = floor(fx + lairW * 0.66 - trapW / 2)
-  let trapY = floor(topW + floorH * 0.42)
+  let trapX = floor(min(pondX + pondR + 5 * mpx, altarX - trapW - 3 * mpx))
+  let trapY = floor(sceneH - wall - trapH - 4 * mpx)
   let trapSX = clamp(trapX + trapW / 2 - sprW / 2, x0, x1)
   let trapSY = clamp(trapY + trapH - sprH, y0, y1)
   // in a room the floor is his from wall to wall
