@@ -2067,7 +2067,10 @@ widget "black mage" {
   // the cat's) is drawn once and replayed instead of drawn every frame.
   // Times kept from before a reload can lie ahead of T, which starts at 0.
   let petting = T >= petAt && T - petAt < 2.4
-  let casting = T >= castAt && T - castAt < 1.3 || T >= sv.at && T - sv.at < 0.8
+  // a tap on the crystal casts; so does a Fire. Only the crystal's own cast
+  // flashes: castAt from before a reload can lie ahead of T.
+  let crystalCast = T >= castAt && T - castAt < 1.3
+  let casting = crystalCast || T >= sv.at && T - sv.at < 0.8
   let lying = mode == "sleep" && !(alarmNear && T % 6 < 1.4) || napping && !casting
   let blink = T % 4.3 < 0.15
   let petC = T >= catPetAt && T - catPetAt < 3
@@ -5133,7 +5136,7 @@ widget "black mage" {
         }
       }
       // a tap on the crystal casts: a ring of sparks and a white flash
-      if casting {
+      if crystalCast {
         let ct2 = T - castAt
         for k in range(10) {
           let ang = rad(k * 36 + ct2 * 280)
