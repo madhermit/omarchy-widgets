@@ -2060,7 +2060,7 @@ widget "black mage" {
     follow: [mageX + sprW - 2 * cs, mageY + sprH - 11 * cs],
     yarn: [yarnX - yarnDir * 10 * cs - 6.5 * cs, yarnY - 6 * cs],
     groom: [rugCX + sprW * 0.6, rugCY - 9 * cs],
-    rug: [rugCX + sprW * 0.6, rugCY - 9 * cs]
+    rug: [bedCX + sprH / 2 + 8 + 4 * mpx, bedCY - 6 * cs]
   }
   let catDo = mode == "leave" || mode == "adventure" || mode == "return" ? "door" : mode == "sleep" ? "bed" : doing == "fish" ? "fishwatch" : doing == "read" ? "desk" : doing == "brew" ? "watch" : mode == "dance" ? "dance" : cOwn
   let catWalk = catDo == cOwn && cOwn != cOwnPrev && ct < 2
@@ -2908,22 +2908,34 @@ widget "black mage" {
           rect(shelfX + mpx + (k % 2) * mpx, topW + 7 * mpx - (k + 1) * 1.8 * mpx, 7 * mpx, 1.6 * mpx, radius: 1, fill: [#a83030, #3050a0, #c8a040][k])
         }
 
-        // his rug, where he dances and meditates
+        // two rugs: one under the study's desk, one under the bed
         if !isArcher {
-        translate(midX + sprW / 2, midY + sprH - 2 * mpx) {
-          scale(1, 0.42, 0, 0) {
-            circle(0, 0, sprW * 1.05, fill: #4a141c)
-            circle(0, 0, sprW * 0.95, fill: #8a2430)
-            circle(0, 0, sprW * 0.82, stroke: #d8a848, width: 2)
-            circle(0, 0, sprW * 0.55, stroke: alpha(#d8a848, 0.6), width: 2)
-            for k in range(8) {
-              rotate(k * 45, 0, 0) {
-                rect(-2, -sprW * 0.7, 4, 4, fill: #d8a848)
-              }
+          let srX = deskX - 4 * mpx
+          let srY = deskY - 9 * mpx
+          let srW = deskW + 8 * mpx
+          let srH = deskH + 14 * mpx
+          rect(srX + 2, srY + 2, srW, srH, radius: 2, fill: alpha(#000000, 0.35))
+          rect(srX, srY, srW, srH, radius: 2, fill: #1e2a5a)
+          rect(srX + mpx, srY + mpx, srW - 2 * mpx, srH - 2 * mpx, radius: 1, stroke: #d8a848, width: mpx * 0.6)
+          rect(srX + 2.5 * mpx, srY + 2.5 * mpx, srW - 5 * mpx, srH - 5 * mpx, stroke: alpha(#d8a848, 0.45), width: 1)
+          translate(srX + srW / 2, srY + srH / 2) {
+            rotate(45, 0, 0) {
+              rect(-2.5 * mpx, -2.5 * mpx, 5 * mpx, 5 * mpx, stroke: alpha(#d8a848, 0.6), width: mpx * 0.6)
             }
-            circle(0, 0, sprW * 0.16, fill: #d8a848)
           }
-        }
+          let brX = bedCX - sprH / 2 - 6 - 3 * mpx
+          let brY = bedCY - sprW * 0.36 - 3 * mpx
+          let brW = sprH + 12 + 12 * mpx
+          let brH = min(sprW * 0.72 + 7 * mpx, sceneH - wall - 2 - brY)
+          rect(brX + 2, brY + 2, brW, brH, radius: 2, fill: alpha(#000000, 0.35))
+          rect(brX, brY, brW, brH, radius: 2, fill: #6a2a2a)
+          for k in range(3) {
+            rect(brX + brW - (3 + k * 2.2) * mpx, brY, mpx, brH, fill: alpha(#e8c890, 0.55))
+          }
+          rect(brX + mpx, brY + mpx, brW - 2 * mpx, brH - 2 * mpx, radius: 1, stroke: alpha(#e8c890, 0.5), width: mpx * 0.5)
+          for k in range(floor(brH / (1.4 * mpx))) {
+            rect(brX + brW, brY + k * 1.4 * mpx + 0.3 * mpx, 1.2 * mpx, 0.6 * mpx, fill: #e8c890)
+          }
         }
 
         // the herb bed: a planter of soil, herbs growing by how far along they are
