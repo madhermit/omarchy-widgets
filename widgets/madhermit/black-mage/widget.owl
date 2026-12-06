@@ -408,7 +408,7 @@ widget "black mage" {
       clear: "clear"
       noticesTitle: "what he notices"
       lore: "Monsters wander into the lair: tap one and he casts Fire at it, for MP. Beaten monsters pay Gil and 3 XP; goblins take two hits (three in the dungeon), bats won't keep still, and a gold slime pays the most but flees fast. MP comes back a point a minute, four while the phone charges and two while he sleeps. Each brew in the cellar's cauldron turns an herb into an Ether, kept on the shelf beside it: tap a bottle there to drink it. Now and then he goes down the trapdoor to brew on his own. Herbs grow in the cellar's bed in three hours while watered (tap it to water, or to pick it when it flowers; rain waters it too). Visitors drop by now and then: a merchant with a deal, a friend for tea who restores MP and blesses the next trip with a heart, or a bard to tip. Each calendar event that ends is a quest done, worth 15 G. All-day events float around the wind crystal as little shards: tap one and he says the title. A trip begun with two free hours ahead pays 1.5x. Bosses leave trophies for the cabinet by the hearth. New dungeons open at levels 6, 9, 12, 15 and 18, each corridor has a locked gate (find its key), spike traps and a side chest; the map in the Quest tab picks which one the door leads to. The Iron Golem guards between its slams, so Fire then does nothing; the Void Wyrm blinks to a new spot after each throw and throws three; Chaos wakes at half its HP. Cure heals a heart for 8 MP: tap the hearts. A Phoenix Down from the cellar gets him up again once if he'd faint. Own everything in the shop and the roof's star chart shows a new constellation: each clear night at the telescope fills a star, and the seventh falls on the roof. Tap it: he becomes the Astral Sage, with Fire as strong as Firaga, a heart back each minute out there, one cast in five free and twice as strong, and Starfall (the star by his Ethers, 30 MP, once a trip), which hits every monster and the boss for three Fires, through any guard. Tap the door in the back wall and he goes on an adventure: out there, tap the floor to walk him down the corridor and tap monsters to cast. Monsters chase him and cost hearts if they reach him (out of hearts, he faints and loses everything he found), and kills pay a fifth more. In the chamber at the end a boss guards a chest and calls more monsters: it swells up, then throws a shard at where he stands, so walk out of the way, or Fire while it swells to interrupt it. Tap the pool at home and he goes fishing, and a catch pays a little Gil. Tap the cauldron to brew an Ether, the bookshelf to study (5 XP, three times a day), the trophy cabinet for the Quest tab. The trapdoor leads down to the cellar (an alchemy table that makes a Phoenix Down from four herbs, a training dummy worth a point of XP a hit, and a chest with something new each day); the round window up to the roof (a telescope that finds a new star on a clear night, shooting stars to wish on, and the star chart). He also earns 10 XP a day and 25 for each event that passes."
-      notices: "Charging: he meditates. Music: he dances. Night: he sleeps by the torch. An alarm: an hourglass. Rain, snow or a hot sun come in from the weather. A new letter brings the town crier, once the launcher has notification access. He comes in at the door, calls out its title and pins it on the notice board in the study, beside the bookshelf. Tap a letter there to open the newest one; the board's notes are today's quests. This is his lair: he reads at his desk, brews down in the cellar, warms himself by the fire, fishes in the pool and sleeps in his bed, and his cat keeps him company: tap it and it purrs. The window shows the sky outside, weather and all. Tap him to pet him, his bed for a nap, or the floor to send him there."
+      notices: "Charging: he meditates. Music: he dances. Night: he sleeps by the torch. An alarm: an hourglass. Rain, snow or a hot sun come in from the weather. A new letter brings the town crier, once the launcher has notification access. He runs in at the door to the middle of the room, calls out its title and runs out; the letter goes up on the notice board in the study, beside the window. Tap a letter there to open the newest one; the board's notes are today's quests. This is his lair: he reads at his desk, brews down in the cellar, warms himself by the fire, fishes in the pool and sleeps in his bed, and his cat keeps him company: tap it and it purrs. The window shows the sky outside, weather and all. Tap him to pet him, his bed for a nap, or the floor to send him there."
       n60a: "Past the Shrine: the Clockwork Spire (LV 12), the Void Rift (LV 15) and the Crystal Throne (LV 18). An Iron Golem that guards, a Void Wyrm that blinks about, and Chaos, which wakes at half its HP."
       n60b: "A Quest tab: three daily quests, deeds to work toward, and a map to pick where the door leads. Tap the trophy cabinet to open it."
       n60c: "New in the shop: Cure (tap a heart out there to heal it), a Ribbon, a Mythril staff and the Firaga tome."
@@ -426,10 +426,10 @@ widget "black mage" {
       n70f: "A new spell in the shop: Shield. Tap its crest out there (10 MP) and the next monster to touch him hurts itself instead, for 1."
       n70g: "Transfigure: once the Archer is unlocked, Status switches between him and the mage, at home."
       n71a: "Mail has a carrier of its own: a town crier, for the mage and the Archer alike. He brings mail from the last day: anything you can still swipe away, from any app. Pom, the companion from the shop, just keeps the mage company."
-      n71b: "He comes in at the door, rings his bell and calls out a new letter's title, then pins it on the notice board in the study and goes. The board holds up to three letters. Tap one, him or his shout to open the newest."
+      n71b: "He runs in at the door to the middle of the room, rings his bell and calls out a new letter's title, then runs out again; the letter goes up on the notice board in the study. The board holds up to three letters. Tap one, him or his shout to open the newest."
       n71d: "A credits page in this book, after what's new. The credits also roll when a final boss falls: the Eclipse or the Hollow King."
       n71e: "The study has a notice board between the bookshelf and the window: the crier's letters on one side, today's quests as notes on the other, gold when one is ready to claim. Tap the notes for the Quest tab."
-      n71f: "A potions corner in the cellar, around the alchemy table: the herb bed, the cauldron on its own fire, the Ethers on their shelf, and a vase above them that holds his Phoenix Down when he has one. He goes down the trapdoor to brew; upstairs the hearth is a fireplace to warm by. The lair is laid out anew: the study to the west (bookshelf, window and board, with the desk centered under them), the fireplace in the middle of the back wall with the door beside it, open floor in the middle for dancing, and the trapdoor tucked in the front corner. The study's rug covers its whole floor, and the bed has a rug of its own."
+      n71f: "A potions corner in the cellar, around the alchemy table: the herb bed, the cauldron on its own fire, the Ethers on their shelf, and a vase above them that holds his Phoenix Down when he has one. He goes down the trapdoor to brew; upstairs the hearth is a fireplace to warm by. The lair is laid out anew: the study to the west (bookshelf, window and board, with the desk centered under them), the fireplace in the middle of the back wall with the door beside it, the pond as the room's centerpiece with room to dance between it and the fire, and the trapdoor in the front of the floor. The study's rug covers its whole floor, and the bed has a rug of its own."
       n71c: "Tapping the wind crystal works while a shard passes behind it, and a fainted hero can't reach the side chest."
       aLetter: "a letter"
       n55: "All-day events float around the wind crystal as little shards: tap one and he says the title."
@@ -1554,15 +1554,16 @@ widget "black mage" {
   // In the lair it's a stone fountain pool in the middle of the south side,
   // by the shrine; he fishes from its east rim.
   let pondR = roomy ? 17 * mpx : 9 * mpx
-  let pondX = roomy ? fx + (altarX - fx) * 0.55 : fx + 6 + pondR
-  let pondY = roomy ? sceneH - wall - pondR * 0.45 - 5 * mpx : sceneH - wall - 5 * mpx
+  // the pond is the lair's centerpiece, in the middle of the floor
+  let pondX = roomy ? fx + (altarX - fx) * 0.57 : fx + 6 + pondR
+  let pondY = roomy ? topW + floorH * 0.56 : sceneH - wall - 5 * mpx
   let fishX = clamp(roomy ? pondX + pondR * 0.55 : pondX + pondR - 5 * mpx, x0, x1)
   let fishY = clamp(pondY + 3 * mpx - sprH, y0, y1)
   let vigilX = x1
   let vigilY = clamp(altarY + altarH - sprH, y0, y1)
-  // the open middle of the floor, between the study and the crystal: where he dances and meditates
-  let midX = roomy ? fx + (altarX - fx) * 0.6 - sprW / 2 : x0 + spanX * 0.45
-  let midY = roomy ? topW + floorH * 0.52 - sprH + 2 * mpx : y0 + spanY * 0.55
+  // in front of the fireplace, between the fire and the pond: where he dances and meditates
+  let midX = roomy ? fx + (altarX - fx) * 0.57 - sprW / 2 : x0 + spanX * 0.45
+  let midY = roomy ? y0 + 14 * mpx : y0 + spanY * 0.55
   // his bed: the south-west corner in the lair, away from the fire
   let bedCX = fx + 14 + sprH / 2
   let bedCY = roomy ? sceneH - wall - sprW * 0.36 - 6 : fy + 10 + sprW / 2
@@ -1629,10 +1630,10 @@ widget "black mage" {
   let warmX = clamp(potX - sprW / 2, x0, x1)
   let warmY = y0
   // ---- the other rooms: a cellar under a trapdoor, the roof up past the window
-  // the trapdoor in the lair's front corner, between the pond and the crystal
+  // the trapdoor in the front of the floor, east of the pond's line, clear of the crystal
   let trapW = 18 * mpx
   let trapH = 12 * mpx
-  let trapX = floor(min(pondX + pondR + 5 * mpx, altarX - trapW - 3 * mpx))
+  let trapX = floor(min(fx + (altarX - fx) * 0.7, altarX - trapW - 6 * mpx))
   let trapY = floor(sceneH - wall - trapH - 4 * mpx)
   let trapSX = clamp(trapX + trapW / 2 - sprW / 2, x0, x1)
   let trapSY = clamp(trapY + trapH - sprH, y0, y1)
@@ -2008,9 +2009,9 @@ widget "black mage" {
   // Pom (the falcon for the Archer): the companion from the shop, at his side
   let petX = mageX - 13 * mpx + sin(T * 1.3) * 4
   let petY = mageY + 2 * mpx - 6 - abs(sin(T * 3)) * 4
-  // the town crier: he brings the mail, for either class. He comes in at the
-  // door, pins the letters on the study's board, calls out the newest and
-  // goes. A short tile has no door or study: he comes from the west and the
+  // the town crier: he brings the mail, for either class. He runs in at the
+  // door to the middle of the room by the pond, calls out the newest, and
+  // runs out; the letters go up on the study's board. A short tile has no door or study: he comes from the west and the
   // letters go in a rack on the west wall. The merchant at the door is someone else.
   let rackW = 12 * mpx
   let rackH = 10 * mpx
@@ -2018,15 +2019,15 @@ widget "black mage" {
   let rackY = max(3, topW - rackH - 3)
   let crierFromX = roomy ? doorX + doorW / 2 - 6 * mpx : -40
   let crierFromY = roomy ? topW + 2 * mpx - 15 * mpx : fy
-  let crierAtX = roomy ? boardX + boardW / 2 - 6 * mpx : fx + 6
-  let crierAtY = roomy ? topW + 5 * mpx - 15 * mpx : fy
+  let crierAtX = roomy ? pondX - 6 * mpx : fx + 6
+  let crierAtY = roomy ? pondY - pondR * 0.45 - 4 * mpx - 15 * mpx : fy
   // his visit, by the seconds since the letter came: the door opens, in
-  // (0.6-2), the letters onto the board (2.6), the shout (2-7.2), out (7.4-8.8).
+  // (0.6-1.5), the letters onto the board (2.6), the shout (2-7.2), out (7.4-8.3).
   // D.cry (true, or a stand-in title) previews the shout.
   let cryOn = D.cry != null && D.cry != false
   let tmail = cryOn ? 4 : T - mailAt
-  let visiting = cryOn || (mail && T >= mailAt && T - mailAt < 9.6)
-  let crierShown = visiting && tmail >= 0.6 && tmail < 8.8
+  let visiting = cryOn || (mail && T >= mailAt && T - mailAt < 9)
+  let crierShown = visiting && tmail >= 0.6 && tmail < 8.3
   let cryMax = clamp(floor((W - wall * 2 - 16) / 6), 4, 28)
   let cryFrom = letters[0] == null ? str.aLetter : ((letters[0].title ?? "") != "" ? letters[0].title : ((letters[0].app ?? "") != "" ? letters[0].app : str.aLetter))
   let cryRaw = D.cry != null && D.cry != true && D.cry != false ? D.cry : cryFrom
@@ -2040,11 +2041,11 @@ widget "black mage" {
   let rackGlint = rackN > 0 && T % 3.2 < 0.3
   let questGlint = dqReady > 0 && T % 2.4 < 0.3
   // he walks in, a step at a time, stands, and walks out the way he came
-  let walkIn = clamp((tmail - 0.6) / 1.4, 0, 1)
-  let walkOut = clamp((tmail - 7.4) / 1.4, 0, 1)
+  let walkIn = clamp((tmail - 0.6) / 0.9, 0, 1)
+  let walkOut = clamp((tmail - 7.4) / 0.9, 0, 1)
   let crierWalk = crierShown && (walkIn < 1 || walkOut > 0)
   let mgx = lerp(lerp(crierFromX, crierAtX, walkIn), crierFromX, walkOut)
-  let mgy = lerp(lerp(crierFromY, crierAtY, walkIn), crierFromY, walkOut) - (crierWalk ? abs(sin(T * 9)) * mpx : 0)
+  let mgy = lerp(lerp(crierFromY, crierAtY, walkIn), crierFromY, walkOut) - (crierWalk ? abs(sin(T * 14)) * 1.5 * mpx : 0)
   // his shout's bubble, above him; the tap finds it here too
   let mscale = mpx * 0.85
   let cryW = len(cryShown) * 6 + 12
@@ -2066,8 +2067,10 @@ widget "black mage" {
   let yarnDir = cos(T * 0.8) >= 0 ? 1 : -1
   let rugCX = midX + sprW / 2
   // the archer's orchard, where the rug was: three trees, each grown in 45 minutes (faster in rain)
-  let treeXs = [rugCX - 17 * mpx, rugCX, rugCX + 17 * mpx]
-  let treeBase = midY + sprH
+  // the archer's orchard, on the grove's open east side, and the World Tree in its middle
+  let orchX = fx + (altarX - fx) * 0.8
+  let treeXs = [orchX - 14 * mpx, orchX, orchX + 14 * mpx]
+  let treeBase = topW + floorH * 0.45
   let treeG = range(3).map(k => len(grove) > k ? clamp((nowS - grove[k]) / treeSecs, 0, 1) : 0)
   // the element stones on the shrine, before the altar
   let stoneXs = range(4).map(k => altarX + altarW * (0.12 + 0.25 * k))
@@ -2127,7 +2130,7 @@ widget "black mage" {
   let palSinged = merge(pal, {H: #6a5a48, h: #4a3e32, d: #2e261e, p: #5a5a5a, q: #4a4a4a})
   // What the still room under the lair reads, out here so that it redraws
   // only when the answer changes: the door, the desk, the shake.
-  let doorOpen = mode == "leave" && T > av.at - 1.1 || mode == "return" && T < av.endAt + 1.4 || visShown && (T - vis.at < 1.2 || T > vis.until + 0.6) || roomy && visiting && !cryOn && (tmail < 1.2 || tmail > 8.2)
+  let doorOpen = mode == "leave" && T > av.at - 1.1 || mode == "return" && T < av.endAt + 1.4 || visShown && (T - vis.at < 1.2 || T > vis.until + 0.6) || roomy && visiting && !cryOn && (tmail < 1.2 || tmail > 7.8)
   let behindDesk = roomy && !lying && floor(mageY / mpx) * mpx + (lowBat && !walking ? mpx : 0) + sprH < deskY + deskH * 0.6 && floor(mageX / mpx) * mpx + sprW > deskX && floor(mageX / mpx) * mpx < deskX + deskW
   let shakeOn = mode == "fire" && T % 2.6 > 0.9 && T % 2.6 < 1.25
   let shakeX = shakeOn ? (floor(T * 40) % 2 * 2 - 1) * 2 : 0
