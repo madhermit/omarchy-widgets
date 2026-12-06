@@ -407,7 +407,7 @@ widget "black mage" {
       save: "save"
       clear: "clear"
       noticesTitle: "what he notices"
-      lore: "Monsters wander into the lair: tap one and he casts Fire at it, for MP. Beaten monsters pay Gil and 3 XP; goblins take two hits (three in the dungeon), bats won't keep still, and a gold slime pays the most but flees fast. MP comes back a point a minute, four while the phone charges and two while he sleeps. Each brew in the cauldron turns an herb into an Ether; tap a bottle to drink it. Herbs grow in the bed by the west wall in three hours while watered (tap it to water, or to pick it when it flowers; rain waters it too). Visitors drop by now and then: a merchant with a deal, a friend for tea who restores MP and blesses the next trip with a heart, or a bard to tip. Each calendar event that ends is a quest done, worth 15 G. All-day events float around the wind crystal as little shards: tap one and he says the title. A trip begun with two free hours ahead pays 1.5x. Bosses leave trophies for the cabinet by the hearth. New dungeons open at levels 6, 9, 12, 15 and 18, each corridor has a locked gate (find its key), spike traps and a side chest; the map in the Quest tab picks which one the door leads to. The Iron Golem guards between its slams, so Fire then does nothing; the Void Wyrm blinks to a new spot after each throw and throws three; Chaos wakes at half its HP. Cure heals a heart for 8 MP: tap the hearts. A Phoenix Down from the cellar gets him up again once if he'd faint. Own everything in the shop and the roof's star chart shows a new constellation: each clear night at the telescope fills a star, and the seventh falls on the roof. Tap it: he becomes the Astral Sage, with Fire as strong as Firaga, a heart back each minute out there, one cast in five free and twice as strong, and Starfall (the star by his Ethers, 30 MP, once a trip), which hits every monster and the boss for three Fires, through any guard. Tap the door in the back wall and he goes on an adventure: out there, tap the floor to walk him down the corridor and tap monsters to cast. Monsters chase him and cost hearts if they reach him (out of hearts, he faints and loses everything he found), and kills pay a fifth more. In the chamber at the end a boss guards a chest and calls more monsters: it swells up, then throws a shard at where he stands, so walk out of the way, or Fire while it swells to interrupt it. Tap the pool at home and he goes fishing, and a catch pays a little Gil. Tap the cauldron to brew an Ether, the bookshelf to study (5 XP, three times a day), the trophy cabinet for the Quest tab. The trapdoor leads down to the cellar (an alchemy table that makes a Phoenix Down from four herbs, a training dummy worth a point of XP a hit, and a chest with something new each day); the round window up to the roof (a telescope that finds a new star on a clear night, shooting stars to wish on, and the star chart). He also earns 10 XP a day and 25 for each event that passes."
+      lore: "Monsters wander into the lair: tap one and he casts Fire at it, for MP. Beaten monsters pay Gil and 3 XP; goblins take two hits (three in the dungeon), bats won't keep still, and a gold slime pays the most but flees fast. MP comes back a point a minute, four while the phone charges and two while he sleeps. Each brew in the cauldron turns an herb into an Ether, kept on the shelf in the cellar: tap a bottle there to drink it. Herbs grow in the cellar's bed in three hours while watered (tap it to water, or to pick it when it flowers; rain waters it too). Visitors drop by now and then: a merchant with a deal, a friend for tea who restores MP and blesses the next trip with a heart, or a bard to tip. Each calendar event that ends is a quest done, worth 15 G. All-day events float around the wind crystal as little shards: tap one and he says the title. A trip begun with two free hours ahead pays 1.5x. Bosses leave trophies for the cabinet by the hearth. New dungeons open at levels 6, 9, 12, 15 and 18, each corridor has a locked gate (find its key), spike traps and a side chest; the map in the Quest tab picks which one the door leads to. The Iron Golem guards between its slams, so Fire then does nothing; the Void Wyrm blinks to a new spot after each throw and throws three; Chaos wakes at half its HP. Cure heals a heart for 8 MP: tap the hearts. A Phoenix Down from the cellar gets him up again once if he'd faint. Own everything in the shop and the roof's star chart shows a new constellation: each clear night at the telescope fills a star, and the seventh falls on the roof. Tap it: he becomes the Astral Sage, with Fire as strong as Firaga, a heart back each minute out there, one cast in five free and twice as strong, and Starfall (the star by his Ethers, 30 MP, once a trip), which hits every monster and the boss for three Fires, through any guard. Tap the door in the back wall and he goes on an adventure: out there, tap the floor to walk him down the corridor and tap monsters to cast. Monsters chase him and cost hearts if they reach him (out of hearts, he faints and loses everything he found), and kills pay a fifth more. In the chamber at the end a boss guards a chest and calls more monsters: it swells up, then throws a shard at where he stands, so walk out of the way, or Fire while it swells to interrupt it. Tap the pool at home and he goes fishing, and a catch pays a little Gil. Tap the cauldron to brew an Ether, the bookshelf to study (5 XP, three times a day), the trophy cabinet for the Quest tab. The trapdoor leads down to the cellar (an alchemy table that makes a Phoenix Down from four herbs, a training dummy worth a point of XP a hit, and a chest with something new each day); the round window up to the roof (a telescope that finds a new star on a clear night, shooting stars to wish on, and the star chart). He also earns 10 XP a day and 25 for each event that passes."
       notices: "Charging: he meditates. Music: he dances. Night: he sleeps by the torch. An alarm: an hourglass. Rain, snow or a hot sun come in from the weather. A new letter brings the town crier, once the launcher has notification access. He comes in at the door, calls out its title and pins it on the notice board in the study, beside the bookshelf. Tap a letter there to open the newest one; the board's notes are today's quests. This is his lair: he reads at his desk, brews at the cauldron, fishes in the pool and sleeps in his bed, and his cat keeps him company: tap it and it purrs. The window shows the sky outside, weather and all. Tap him to pet him, his bed for a nap, or the floor to send him there."
       n60a: "Past the Shrine: the Clockwork Spire (LV 12), the Void Rift (LV 15) and the Crystal Throne (LV 18). An Iron Golem that guards, a Void Wyrm that blinks about, and Chaos, which wakes at half its HP."
       n60b: "A Quest tab: three daily quests, deeds to work toward, and a map to pick where the door leads. Tap the trophy cabinet to open it."
@@ -429,7 +429,7 @@ widget "black mage" {
       n71b: "He comes in at the door, rings his bell and calls out a new letter's title, then pins it on the notice board in the study and goes. The board holds up to three letters. Tap one, him or his shout to open the newest."
       n71d: "A credits page in this book, after what's new. The credits also roll when a final boss falls: the Eclipse or the Hollow King."
       n71e: "The study has a notice board between the bookshelf and the window: the crier's letters on one side, today's quests as notes on the other, gold when one is ready to claim. Tap the notes for the Quest tab."
-      n71f: "A potions corner by the hearth: the herb bed on the floor in front of it, the Ethers on their shelf beside it, and a vase above them that holds his Phoenix Down when he has one."
+      n71f: "A potions corner in the cellar, around the alchemy table: the herb bed, the Ethers on their shelf, and a vase above them that holds his Phoenix Down when he has one. The study's rug covers its whole floor, and the bed has a rug of its own."
       n71c: "Tapping the wind crystal works while a shard passes behind it, and a fainted hero can't reach the side chest."
       aLetter: "a letter"
       n55: "All-day events float around the wind crystal as little shards: tap one and he says the title."
@@ -1619,11 +1619,6 @@ widget "black mage" {
   // he stirs it from in front of the hearth, facing it
   let brewX = clamp(hX - sprW * 0.6, x0, x1)
   let brewY = y0
-  // The potions corner around the hearth: the herb bed on the floor in front
-  // of it, right of where he stirs; the Ethers on their shelf beside it, and
-  // the Phoenix Down's vase on a little shelf above them.
-  let plX = roomy ? floor(hX + hW - plW) : fx + 3 * mpx
-  let plY = roomy ? floor(topW + 11 * mpx) : topW + floorH * 0.4
   // ---- the other rooms: a cellar under a trapdoor, the roof up past the window
   // the trapdoor in the lair's floor, east of the rug
   let trapW = 18 * mpx
@@ -1643,6 +1638,18 @@ widget "black mage" {
   let tblH = 12 * mpx
   let tblSX = clamp(tblX + tblW / 2 - sprW / 2, x0, rx1)
   let tblSY = clamp(tblY + tblH + 4 * mpx - sprH, y0, y1)
+  // The potions corner, around the alchemy table: the herb bed on the floor
+  // between the stairs and the table, the Ethers on a shelf past the lamp,
+  // and the Phoenix Down's vase on a little shelf above them.
+  let plX = floor(fx + stW + 3 * mpx)
+  let plY = floor(topW + 4 * mpx)
+  // east of the lamp that hangs over the cellar, before the barrels
+  let ethX0 = floor(fx + floorW * 0.58 + 6 * mpx)
+  let ethX1 = ethX0 + mpx + 3.6 * mpx * 3
+  let ethY = topW * 0.55
+  let pdW = 7 * mpx
+  let pdX = (ethX0 + ethX1) / 2 - pdW / 2
+  let pdY = ethY - 8 * mpx
   let dumX = floor(fx + floorW * 0.8)
   let dumY = floor(topW + floorH * 0.3)
   let dumCX = dumX + 7 * mpx
@@ -1980,12 +1987,6 @@ widget "black mage" {
   // one Fire in the air at a time; a time from before a reload can lie ahead
   let foeTap = foeLive && T < fv.until && fT > 0.6 && (T - sv.at > 0.7 || sv.at > T)
   // the Ethers by the cauldron, which a tap drinks
-  let ethX1 = hX - 3
-  let ethX0 = ethX1 - mpx - 3.6 * mpx * 3
-  let ethY = topW * 0.55
-  let pdW = 7 * mpx
-  let pdX = (ethX0 + ethX1) / 2 - pdW / 2
-  let pdY = ethY - 8 * mpx
   // Pom (the falcon for the Archer): the companion from the shop, at his side
   let petX = mageX - 13 * mpx + sin(T * 1.3) * 4
   let petY = mageY + 2 * mpx - 6 - abs(sin(T * 3)) * 4
@@ -2547,6 +2548,35 @@ widget "black mage" {
           circle(fx2, tblY - 1.5 * mpx, 2.2 * mpx, fill: [#ff6ab0, #7af0ff, #b0ff6a][k])
         }
         sprite(book, tblX + tblW - 12 * mpx, tblY - 4 * mpx, mpx * 0.8, palette: {k: #1a0e08, P: #f4ecd0, l: #8a7a60, B: #2a4a8a})
+        // the herb bed: a planter of soil, herbs growing by how far along they are
+        rect(plX + 2, plY + 3, plW, plH, radius: 2, fill: alpha(#000000, 0.4))
+        rect(plX, plY, plW, plH, radius: 2, fill: #6a4226)
+        rect(plX, plY, plW, 1.5 * mpx, fill: #8a5a32)
+        rect(plX + mpx, plY + mpx, plW - 2 * mpx, 3 * mpx, fill: gardenWet ? #2a1a10 : #4a3020)
+        // the Phoenix Down's shelf above the Ethers: a vase, with the feather when he has one
+        rect(pdX + 2, pdY + 2, pdW, mpx, fill: alpha(#000000, 0.4))
+        rect(pdX, pdY, pdW, mpx, fill: #7a5030)
+        rect(pdX + 2.2 * mpx, pdY - 3 * mpx, 2.6 * mpx, 3 * mpx, radius: mpx, fill: #4a6a8a)
+        rect(pdX + 2.7 * mpx, pdY - 3.6 * mpx, 1.6 * mpx, mpx, fill: #3a5470)
+        if phoenix > 0 {
+          path([[pdX + 3.2 * mpx, pdY - 3.4 * mpx], [pdX + 4.4 * mpx, pdY - 9.5 * mpx], [pdX + 5.6 * mpx, pdY - 7 * mpx]], closed: true, fill: #ff8a3a)
+          path([[pdX + 3.6 * mpx, pdY - 3.6 * mpx], [pdX + 5.2 * mpx, pdY - 8.6 * mpx], [pdX + 6 * mpx, pdY - 5.6 * mpx]], closed: true, fill: #ffd060)
+        }
+        // his Ethers, on their shelf past the lamp
+        rect(ethX0 + 2, ethY + 2.4 * mpx, ethX1 - ethX0, mpx, fill: alpha(#000000, 0.4))
+        rect(ethX0, ethY + 1.6 * mpx, ethX1 - ethX0, mpx, fill: #7a5030)
+        rect(ethX0 + mpx, ethY + 2.6 * mpx, mpx * 0.7, 1.5 * mpx, fill: #5a3820)
+        rect(ethX1 - 1.7 * mpx, ethY + 2.6 * mpx, mpx * 0.7, 1.5 * mpx, fill: #5a3820)
+        for k in range(ethers) {
+          let pbx = ethX1 - 2.3 * mpx - k * 3.6 * mpx
+          let pby = ethY
+          let pc = [#7af0ff, #ff6ab0, #b0ff6a][k]
+          circle(pbx, pby, 3 * mpx, fill: radial(pbx, pby, 3 * mpx, [alpha(pc, 0.3), alpha(pc, 0)]))
+          rect(pbx - 0.6 * mpx, pby - 3 * mpx, 1.2 * mpx, 1.6 * mpx, fill: alpha(pc, 0.7))
+          circle(pbx, pby, 1.5 * mpx, fill: pc)
+          rect(pbx - 0.5 * mpx, pby - 3.6 * mpx, mpx, 0.8 * mpx, fill: #8a5a2a)
+          rect(pbx - 0.8 * mpx, pby - 0.8 * mpx, 0.6 * mpx, 0.6 * mpx, fill: alpha(#ffffff, 0.8))
+        }
         // the old chest
         sprite(cellarDay == today ? chestOpen : chestShut, ochX, ochY, 2, palette: {k: #1a0e08, B: #6a4a2a, b: #4a301a, y: #a89050, c: #fff0a0, C: #ffd040})
       } else {
@@ -2908,12 +2938,12 @@ widget "black mage" {
           rect(shelfX + mpx + (k % 2) * mpx, topW + 7 * mpx - (k + 1) * 1.8 * mpx, 7 * mpx, 1.6 * mpx, radius: 1, fill: [#a83030, #3050a0, #c8a040][k])
         }
 
-        // two rugs: one under the study's desk, one under the bed
+        // two rugs: one over the study's floor, one under the bed
         if !isArcher {
-          let srX = deskX - 4 * mpx
-          let srY = deskY - 9 * mpx
-          let srW = deskW + 8 * mpx
-          let srH = deskH + 14 * mpx
+          let srX = shelfX
+          let srY = topW + 3 * mpx
+          let srW = max(deskX + deskW, winX + winR + 2 * mpx) + 4 * mpx - srX
+          let srH = deskY + deskH + 6 * mpx - srY
           rect(srX + 2, srY + 2, srW, srH, radius: 2, fill: alpha(#000000, 0.35))
           rect(srX, srY, srW, srH, radius: 2, fill: #1e2a5a)
           rect(srX + mpx, srY + mpx, srW - 2 * mpx, srH - 2 * mpx, radius: 1, stroke: #d8a848, width: mpx * 0.6)
@@ -2938,11 +2968,6 @@ widget "black mage" {
           }
         }
 
-        // the herb bed: a planter of soil, herbs growing by how far along they are
-        rect(plX + 2, plY + 3, plW, plH, radius: 2, fill: alpha(#000000, 0.4))
-        rect(plX, plY, plW, plH, radius: 2, fill: #6a4226)
-        rect(plX, plY, plW, 1.5 * mpx, fill: #8a5a32)
-        rect(plX + mpx, plY + mpx, plW - 2 * mpx, 3 * mpx, fill: gardenWet ? #2a1a10 : #4a3020)
 
         // his bed, made while he's up, and the nightstand by its head
         let bdx = bedCX - sprH / 2 - 6
@@ -3004,30 +3029,7 @@ widget "black mage" {
         rect(trapX, trapY, trapW, mpx * 0.8, fill: #6a4a30)
         circle(trapX + trapW * 0.78, trapY + trapH / 2, 1.6 * mpx, stroke: #c8a060, width: 1.2)
 
-        // the Phoenix Down's shelf above the Ethers: a vase, with the feather when he has one
-        rect(pdX + 2, pdY + 2, pdW, mpx, fill: alpha(#000000, 0.4))
-        rect(pdX, pdY, pdW, mpx, fill: #7a5030)
-        rect(pdX + 2.2 * mpx, pdY - 3 * mpx, 2.6 * mpx, 3 * mpx, radius: mpx, fill: #4a6a8a)
-        rect(pdX + 2.7 * mpx, pdY - 3.6 * mpx, 1.6 * mpx, mpx, fill: #3a5470)
-        if phoenix > 0 {
-          path([[pdX + 3.2 * mpx, pdY - 3.4 * mpx], [pdX + 4.4 * mpx, pdY - 9.5 * mpx], [pdX + 5.6 * mpx, pdY - 7 * mpx]], closed: true, fill: #ff8a3a)
-          path([[pdX + 3.6 * mpx, pdY - 3.6 * mpx], [pdX + 5.2 * mpx, pdY - 8.6 * mpx], [pdX + 6 * mpx, pdY - 5.6 * mpx]], closed: true, fill: #ffd060)
-        }
-        // his Ethers, on their rack beside the hearth
-        rect(ethX0 + 2, ethY + 2.4 * mpx, ethX1 - ethX0, mpx, fill: alpha(#000000, 0.4))
-        rect(ethX0, ethY + 1.6 * mpx, ethX1 - ethX0, mpx, fill: #7a5030)
-        rect(ethX0 + mpx, ethY + 2.6 * mpx, mpx * 0.7, 1.5 * mpx, fill: #5a3820)
-        rect(ethX1 - 1.7 * mpx, ethY + 2.6 * mpx, mpx * 0.7, 1.5 * mpx, fill: #5a3820)
-        for k in range(ethers) {
-          let pbx = ethX1 - 2.3 * mpx - k * 3.6 * mpx
-          let pby = ethY
-          let pc = [#7af0ff, #ff6ab0, #b0ff6a][k]
-          circle(pbx, pby, 3 * mpx, fill: radial(pbx, pby, 3 * mpx, [alpha(pc, 0.3), alpha(pc, 0)]))
-          rect(pbx - 0.6 * mpx, pby - 3 * mpx, 1.2 * mpx, 1.6 * mpx, fill: alpha(pc, 0.7))
-          circle(pbx, pby, 1.5 * mpx, fill: pc)
-          rect(pbx - 0.5 * mpx, pby - 3.6 * mpx, mpx, 0.8 * mpx, fill: #8a5a2a)
-          rect(pbx - 0.8 * mpx, pby - 0.8 * mpx, 0.6 * mpx, 0.6 * mpx, fill: alpha(#ffffff, 0.8))
-        }
+
 
         // the window's light across the floor
         if !rainy && !snowy {
@@ -3204,6 +3206,31 @@ widget "black mage" {
             say = {at: T + 1.5, text: str.phoenixMade, color: #ffb060}
             haptic()
           }
+        } else if roomId == "cellar" && x >= plX - 4 && x <= plX + plW + 4 && y >= plY - 10 * mpx && y <= plY + plH + 4 {
+          // the herb bed: pick it when ripe, else water it
+          rw = {at: T, fx: roomPX, fy: roomPY, tx: clamp(plX + plW / 2 - sprW / 2, x0, rx1), ty: clamp(plY + plH + 2 * mpx - sprH, y0, y1)}
+          stats = merge(stats, {tend: get(stats, "tend", 0) + 1, picks: get(stats, "picks", 0) + (ripe ? 1 : 0)})
+          if ripe {
+            herbs = herbs + 3
+            garden = merge(garden, {grown: 0})
+            say = {at: T + 1.5, text: str.plusHerbs, color: #a4e8a4}
+          } else {
+            garden = merge(garden, {wetAt: now ?? 0})
+            waterAt = T
+            say = {at: T + 1.5, text: str.watered, color: #8ad8ff}
+          }
+        } else if roomId == "cellar" && ethers > 0 && x >= ethX0 && x <= ethX1 && y >= ethY - 6 * mpx && y <= ethY + 3 * mpx {
+          // an Ether from the shelf
+          if mpNow < maxMp {
+            ethers = ethers - 1
+            mp = min(maxMp, mpNow + 12)
+            say = {at: T, text: str.plus12, color: #8ae0ff}
+          } else {
+            say = {at: T, text: str.mpFull, color: #c4ccf4}
+          }
+        } else if roomId == "cellar" && x >= pdX - 4 && x <= pdX + pdW + 4 && y >= pdY - 9 * mpx && y <= pdY + 2 * mpx {
+          // the Phoenix Down's vase
+          say = {at: T, text: phoenix > 0 ? str.phoenixKept : str.phoenixRecipe, color: phoenix > 0 ? #ffb060 : #c4ccf4}
         } else if roomId == "cellar" && x >= dumX - 8 && x <= dumX + 14 * mpx + 8 && y >= dumY - 8 && y <= dumY + 30 * mpx {
           // the dummy: Fire for practice, a point of XP a hit, twenty a day
           if T - sv.at > 0.7 || sv.at > T {
@@ -3502,14 +3529,6 @@ widget "black mage" {
         seenNews = news[0].v
         tab = "news"
         screen()
-      } else if roomy && ethers > 0 && x >= ethX0 && x <= ethX1 && y >= ethY - 6 * mpx && y <= ethY + 3 * mpx {
-        if mpNow < maxMp {
-          ethers = ethers - 1
-          mp = min(maxMp, mpNow + 12)
-          say = {at: T, text: str.plus12, color: #8ae0ff}
-        } else {
-          say = {at: T, text: str.mpFull, color: #c4ccf4}
-        }
       } else if roomy && isArcher && (mode == "free" || mode == "go") && wardenReady && pow(x - rugCX, 2) + pow(y - (treeBase - 28 * mpx), 2) < pow(16 * mpx, 2) {
         // the World Tree
         worldTouch = true
@@ -3537,10 +3556,7 @@ widget "black mage" {
         // the round window: out and up to the roof
         go = {at: T, fx: mageX, fy: mageY, tx: readX, ty: readY, hold: 0.6, enter: "roof"}
         haptic()
-      } else if roomy && x >= pdX - 4 && x <= pdX + pdW + 4 && y >= pdY - 7 * mpx && y <= pdY + 2 * mpx {
-        // the Phoenix Down's vase
-        say = {at: T, text: phoenix > 0 ? str.phoenixKept : str.phoenixRecipe, color: phoenix > 0 ? #ffb060 : #c4ccf4}
-      } else if roomy && (mode == "free" || mode == "go") && x >= potX - potR - 4 && x <= potX + potR + 4 && y >= potY - potR - 8 && y <= potY + potR + 6 && !(x >= plX - 4 && x <= plX + plW + 4 && y >= plY - 6 * mpx) {
+      } else if roomy && (mode == "free" || mode == "go") && x >= potX - potR - 4 && x <= potX + potR + 4 && y >= potY - potR - 8 && y <= potY + potR + 6 {
         // the cauldron: he brews an Ether now, if there's an herb and room
         if ethers >= 3 {
           say = {at: T, text: str.rackFull, color: #c4ccf4}
@@ -3599,19 +3615,6 @@ widget "black mage" {
           }
         }
         haptic()
-      } else if roomy && (mode == "free" || mode == "go") && x >= plX - 4 && x <= plX + plW + 4 && y >= plY - 10 * mpx && y <= plY + plH + 4 {
-        // the herb bed: pick it when ripe, else water it
-        go = {at: T, fx: mageX, fy: mageY, tx: clamp(plX + plW - 4 * mpx, x0, x1), ty: clamp(plY + plH - sprH + 4 * mpx, y0, y1), hold: 3}
-        stats = merge(stats, {tend: get(stats, "tend", 0) + 1, picks: get(stats, "picks", 0) + (ripe ? 1 : 0)})
-        if ripe {
-          herbs = herbs + 3
-          garden = merge(garden, {grown: 0})
-          say = {at: T + 1.5, text: str.plusHerbs, color: #a4e8a4}
-        } else {
-          garden = merge(garden, {wetAt: now ?? 0})
-          waterAt = T
-          say = {at: T + 1.5, text: str.watered, color: #8ad8ff}
-        }
       } else if roomy && !lying && x >= bedCX - sprH / 2 - 11 && x <= bedCX + sprH / 2 + 8 && y >= bedCY - sprW * 0.36 + mpx + 6 && y <= bedCY + sprW * 0.36 + 6 {
         // his bed: a little nap, if he's free to take one
         if mode == "free" || mode == "go" || mode == "dance" || mode == "meditate" {
@@ -3679,6 +3682,41 @@ widget "black mage" {
       if mode != "adventure" {
       if mode == "room" {
         if roomId == "cellar" {
+        // the stems sway, in a loop of their own so the leaves stay drawn once
+        for k in range(5) {
+          let gk = clamp(grown * 1.15 - k * 0.04, 0, 1)
+          if gk > 0.02 {
+            let hx2 = plX + 2.5 * mpx + k * (plW - 5 * mpx) / 4
+            line(hx2, plY + 2 * mpx, hx2 + sin(Tq * 1.2 + k) * 0.5 * mpx, plY + 2 * mpx - (1 + 7 * gk) * mpx, stroke: gardenWet ? mix(#5aa040, #3a8a3a, hash(k, 140)) : #8a8a3a, width: mpx * 0.7)
+          }
+        }
+        for k in range(5) {
+          let hx2 = plX + 2.5 * mpx + k * (plW - 5 * mpx) / 4
+          let gk = clamp(grown * 1.15 - k * 0.04, 0, 1)
+          let hh = (1 + 7 * gk) * mpx
+          let leaf = gardenWet ? mix(#5aa040, #3a8a3a, hash(k, 140)) : #8a8a3a
+          if gk > 0.02 {
+            circle(hx2 - 1.2 * mpx, plY + 2 * mpx - hh * 0.5, (0.8 + gk) * mpx, fill: leaf)
+            circle(hx2 + 1.2 * mpx, plY + 2 * mpx - hh * 0.75, (0.6 + gk) * mpx, fill: leaf)
+            circle(hx2, plY + 2 * mpx - hh, (0.6 + gk * 0.8) * mpx, fill: leaf)
+          } else {
+            rect(hx2 - 0.5 * mpx, plY + 1.5 * mpx, mpx, mpx * 0.6, fill: #c8b080)
+          }
+          if ripe {
+            circle(hx2, plY + 2 * mpx - hh - 0.5 * mpx, 1.1 * mpx, fill: [#b080ff, #ff8ac8, #80c8ff][k % 3])
+          }
+        }
+        if ripe && Tq % 1.6 < 0.3 {
+          rect(plX + plW * hash(floor(Tq / 1.6), 141), plY - 7 * mpx, 2, 6, fill: #ffffff)
+          rect(plX + plW * hash(floor(Tq / 1.6), 141) - 2, plY - 5 * mpx, 6, 2, fill: #ffffff)
+        }
+        if Tq >= waterAt + 1 && Tq - waterAt < 3.2 {
+          let wp = (Tq - waterAt - 1) / 2.2
+          for k in range(6) {
+            let dp = (wp * 3 + k / 6) % 1
+            rect(plX + plW * (0.2 + 0.6 * hash(k, 142)), lerp(plY - 8 * mpx, plY + mpx, dp), 1.5, 3, fill: alpha(#9ad8ff, 1 - dp * 0.5))
+          }
+        }
           // the lamp swaying on its chain, and its light
           let lsw = sin(Tq * 1.2) * 3 * mpx
           let lx0 = fx + floorW * 0.58
@@ -3917,41 +3955,7 @@ widget "black mage" {
         if !doorOpen {
           rect(doorX + 1, topW + 2 * mpx - 2, doorW - 2, 2, fill: alpha(#ffe8a0, 0.35 + 0.25 * sin(Tq * 1.5)))
         }
-        // the stems sway, in a loop of their own so the leaves stay drawn once
-        for k in range(5) {
-          let gk = clamp(grown * 1.15 - k * 0.04, 0, 1)
-          if gk > 0.02 {
-            let hx2 = plX + 2.5 * mpx + k * (plW - 5 * mpx) / 4
-            line(hx2, plY + 2 * mpx, hx2 + sin(Tq * 1.2 + k) * 0.5 * mpx, plY + 2 * mpx - (1 + 7 * gk) * mpx, stroke: gardenWet ? mix(#5aa040, #3a8a3a, hash(k, 140)) : #8a8a3a, width: mpx * 0.7)
-          }
-        }
-        for k in range(5) {
-          let hx2 = plX + 2.5 * mpx + k * (plW - 5 * mpx) / 4
-          let gk = clamp(grown * 1.15 - k * 0.04, 0, 1)
-          let hh = (1 + 7 * gk) * mpx
-          let leaf = gardenWet ? mix(#5aa040, #3a8a3a, hash(k, 140)) : #8a8a3a
-          if gk > 0.02 {
-            circle(hx2 - 1.2 * mpx, plY + 2 * mpx - hh * 0.5, (0.8 + gk) * mpx, fill: leaf)
-            circle(hx2 + 1.2 * mpx, plY + 2 * mpx - hh * 0.75, (0.6 + gk) * mpx, fill: leaf)
-            circle(hx2, plY + 2 * mpx - hh, (0.6 + gk * 0.8) * mpx, fill: leaf)
-          } else {
-            rect(hx2 - 0.5 * mpx, plY + 1.5 * mpx, mpx, mpx * 0.6, fill: #c8b080)
-          }
-          if ripe {
-            circle(hx2, plY + 2 * mpx - hh - 0.5 * mpx, 1.1 * mpx, fill: [#b080ff, #ff8ac8, #80c8ff][k % 3])
-          }
-        }
-        if ripe && Tq % 1.6 < 0.3 {
-          rect(plX + plW * hash(floor(Tq / 1.6), 141), plY - 7 * mpx, 2, 6, fill: #ffffff)
-          rect(plX + plW * hash(floor(Tq / 1.6), 141) - 2, plY - 5 * mpx, 6, 2, fill: #ffffff)
-        }
-        if Tq >= waterAt + 1 && Tq - waterAt < 3.2 {
-          let wp = (Tq - waterAt - 1) / 2.2
-          for k in range(6) {
-            let dp = (wp * 3 + k / 6) % 1
-            rect(plX + plW * (0.2 + 0.6 * hash(k, 142)), lerp(plY - 8 * mpx, plY + mpx, dp), 1.5, 3, fill: alpha(#9ad8ff, 1 - dp * 0.5))
-          }
-        }
+
 
         let brewing = doing == "brew"
         let fl2 = floor(Tq * 9) % 3
